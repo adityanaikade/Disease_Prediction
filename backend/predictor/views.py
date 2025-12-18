@@ -19,28 +19,19 @@ from rest_framework import status
 import difflib
 from datetime import datetime 
 
-# --- Global variable for SVM model ---
 svm_model = None
 
 # ----------------------------------------------------------------------
-# --- Helper Functions (CRITICAL FIX: Removed all scaling) ---
 # ----------------------------------------------------------------------
 def scale_dataset(dataframe, oversample=False):
     """
     Prepares dataset for training.
     CRITICAL FIX: Removed StandardScaler since features are sparse binary (0s/1s).
     """
-    # Separate features (X) and target (y)
     X = dataframe.drop(columns=['prognosis']).values 
     y = dataframe['prognosis'].values
     
-    # 🔑 CRITICAL FIX: The following two lines were removed:
-    # scaler = StandardScaler()
-    # X = scaler.fit_transform(X) 
     
-    # X now contains the raw, unscaled 0s and 1s.
-    
-    # Optional Random Over-Sampling
     if oversample:
         ros = RandomOverSampler()
         X, y = ros.fit_resample(X, y)
@@ -50,7 +41,6 @@ def scale_dataset(dataframe, oversample=False):
     return data, X, y 
 
 def get_symptom_map():
-    # Construct path to Training.csv
     base_path = os.path.dirname(os.path.realpath(__file__))
     data_file_path = os.path.join(base_path, 'Training.csv')
     
@@ -69,7 +59,6 @@ def get_symptom_map():
     
     return symptom_map, len(field_names)
 
-# --- Global Symptom Map for quick lookup ---
 SYMPTOM_TO_INDEX_MAP, EXPECTED_FEATURE_COUNT = get_symptom_map() 
 
 

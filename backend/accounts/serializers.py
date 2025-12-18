@@ -32,9 +32,7 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         return user
 
 
-# ====================================================================
-# 2. Login Serializer
-# ====================================================================
+
 
 class LoginSerializer(serializers.Serializer):
     """
@@ -60,7 +58,6 @@ class LoginSerializer(serializers.Serializer):
         email = data.get('email')
         password = data.get('password')
 
-        # Use Django's authenticate
         user = authenticate(email=email, password=password)
         
         if not user:
@@ -70,9 +67,6 @@ class LoginSerializer(serializers.Serializer):
         return data
 
 
-# ====================================================================
-# 3. Patient Profile Serializer
-# ====================================================================
 
 class PatientProfileSerializer(serializers.ModelSerializer):
     """Serializer for retrieving and updating PatientProfile data."""
@@ -90,9 +84,7 @@ class PatientProfileSerializer(serializers.ModelSerializer):
         read_only_fields = ('medical_history', 'bp_log', 'blood_glucose')
 
 
-# ====================================================================
-# 4. Doctor Profile Serializer (For logged-in doctor to edit their profile)
-# ====================================================================
+
 
 class DoctorProfileSerializer(serializers.ModelSerializer):
     """Serializer for retrieving and updating DoctorProfile data."""
@@ -108,10 +100,6 @@ class DoctorProfileSerializer(serializers.ModelSerializer):
         # 'user_id' is the primary key and links to the AppUser
 
 
-# ====================================================================
-# 5. Public Doctor Profile Serializer (For doctor search/contact page)
-# 🔑 THIS IS THE NEW SERIALIZER FOR THE CONTACT DOCTOR FEATURE
-# ====================================================================
 
 class PublicDoctorProfileSerializer(serializers.ModelSerializer):
     """
@@ -137,9 +125,6 @@ class PublicDoctorProfileSerializer(serializers.ModelSerializer):
         read_only_fields = fields 
 
 
-# ====================================================================
-# 6. Doctor Serializer (for nested predictions response)
-# ====================================================================
 
 from .models import Doctor
 
