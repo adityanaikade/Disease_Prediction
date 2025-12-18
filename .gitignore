@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+.venv/
+.Python
+
+# Django
+*.log
+staticfiles/
+media/
+*.pot
+*.mo
+
+# Database
+db.sqlite3
+backend/db.sqlite3
+
+# Environment
+.env
+.env.*
+.env.local
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+
+# Model artifacts
+predictor/*.pkl
+backend/predictor/Training*.csv
+backend/predictor/Training*.csv
+backend/model.pkl
+
+# Coverage
+htmlcov/
+.coverage
+
+# Misc
+*.egg-info/
+/dist/
